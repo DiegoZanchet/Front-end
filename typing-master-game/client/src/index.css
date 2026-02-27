@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Cyberpunk Neon Theme */
+  --primary: #00ff88;
+  --primary-foreground: #0a0e27;
+  --secondary: #00d9ff;
+  --secondary-foreground: #0a0e27;
+  --accent: #ff006e;
+  --accent-foreground: #0a0e27;
+  --destructive: #ff0055;
+  --destructive-foreground: #0a0e27;
+  --muted: #1a1f3a;
+  --muted-foreground: #8b92b8;
+  --border: #1a1f3a;
+  --input: #0f1428;
+  --ring: #00ff88;
+  --radius: 0.5rem;
+  
+  /* Dark cyberpunk background */
+  --background: #0a0e27;
+  --foreground: #e0e6ff;
+  --card: #0f1428;
+  --card-foreground: #e0e6ff;
+  --popover: #0f1428;
+  --popover-foreground: #e0e6ff;
+  
+  /* Sidebar */
+  --sidebar: #0f1428;
+  --sidebar-foreground: #e0e6ff;
+  --sidebar-primary: #00ff88;
+  --sidebar-primary-foreground: #0a0e27;
+  --sidebar-accent: #00d9ff;
+  --sidebar-accent-foreground: #0a0e27;
+  --sidebar-border: #1a1f3a;
+  --sidebar-ring: #00ff88;
+  
+  /* Charts */
+  --chart-1: #00ff88;
+  --chart-2: #00d9ff;
+  --chart-3: #ff006e;
+  --chart-4: #ffd60a;
+  --chart-5: #8338ec;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Cyberpunk neon glow effects */
+  .neon-glow {
+    @apply text-primary shadow-lg;
+    text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+  }
+
+  .neon-border {
+    border-width: 2px;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  }
+
+  .neon-border-secondary {
+    border-width: 2px;
+    border-color: var(--secondary);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.5), inset 0 0 10px rgba(0, 217, 255, 0.1);
+  }
+
+  .neon-border-accent {
+    border-width: 2px;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.5), inset 0 0 10px rgba(255, 0, 110, 0.1);
+  }
+
+  .typing-area {
+    @apply bg-card rounded-lg p-6 font-mono text-lg leading-relaxed;
+    border-width: 2px;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.1);
+    min-height: 200px;
+  }
+
+  .typing-input {
+    @apply bg-transparent text-foreground outline-none w-full;
+    caret-color: #00ff88;
+  }
+
+  .char-correct {
+    @apply text-primary;
+  }
+
+  .char-incorrect {
+    @apply text-destructive bg-destructive/20;
+  }
+
+  .char-pending {
+    @apply text-muted-foreground;
+  }
+
+  .progress-bar {
+    @apply h-1 bg-muted rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-primary via-secondary to-accent;
+    transition: width 0.3s ease-out;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-lg p-4;
+    border-width: 2px;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-primary shadow-lg;
+    text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+  }
+
+  .stat-label {
+    @apply text-sm text-muted-foreground uppercase tracking-wider;
+  }
+
+  .lesson-card {
+    @apply bg-card rounded-lg p-4 border-2 border-muted transition-all duration-300 cursor-pointer;
+  }
+
+  .lesson-card.active {
+    border-width: 2px;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  }
+
+  .exercise-text {
+    @apply font-mono text-base leading-relaxed;
+  }
+
+  .btn-neon {
+    @apply px-6 py-2 rounded-lg font-semibold transition-all duration-300;
+    @apply bg-primary text-primary-foreground;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+    @apply scale-105;
+  }
+
+  .btn-neon-secondary {
+    @apply px-6 py-2 rounded-lg font-semibold transition-all duration-300;
+    @apply bg-secondary text-secondary-foreground;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+  }
+
+  .btn-neon-secondary:hover {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+    @apply scale-105;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e27;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff88;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00d9ff;
+}
